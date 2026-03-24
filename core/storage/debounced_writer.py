@@ -16,7 +16,7 @@ import logging
 from typing import Dict, Any, Optional
 from abc import ABC, abstractmethod
 
-logger = logging.getLogger("agent_sdk.storage.debounced_writer")
+logger = logging.getLogger("DART.storage.debounced_writer")
 
 
 class BatchWriter(ABC):

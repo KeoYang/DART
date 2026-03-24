@@ -27,7 +27,7 @@ from dataclasses import dataclass, field
 from enum import Enum
 import os
 
-logger = logging.getLogger("agent_sdk.resource_manager")
+logger = logging.getLogger("DART.resource_manager")
 
 _PSUTIL_MODULE: Optional[Any] = None
 _PSUTIL_IMPORT_FAILED = False

@@ -42,7 +42,7 @@ except ImportError:
 
 from .metrics import MetricsRegistry
 
-logger = logging.getLogger("agent_sdk.prometheus_exporter")
+logger = logging.getLogger("DART.prometheus_exporter")
 
 
 class PrometheusExporter:

@@ -42,14 +42,14 @@ from collections import defaultdict
 from abc import ABC, abstractmethod
 import heapq
 
-from agent_sdk.core.trigger import (
+from DART.core.trigger import (
     BaseTrigger,
     TriggerContext,
     TriggerPolicy
 )
-from agent_sdk.core.driving_context_guard import DrivingContextGuard, TriggerPriority
+from DART.core.driving_context_guard import DrivingContextGuard, TriggerPriority
 
-logger = logging.getLogger("agent_sdk.reactor")
+logger = logging.getLogger("DART.reactor")
 
 
 # ============ 触发器类型定义 ============

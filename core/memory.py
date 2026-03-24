@@ -32,7 +32,7 @@ import logging
 import pickle
 from .exceptions import MemoryError
 
-logger = logging.getLogger("agent_sdk.memory")
+logger = logging.getLogger("DART.memory")
 
 
 class Memory:

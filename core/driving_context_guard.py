@@ -22,7 +22,7 @@ import threading
 import time
 
 
-logger = logging.getLogger("agent_sdk.driving_context_guard")
+logger = logging.getLogger("DART.driving_context_guard")
 
 
 class TriggerPriority(Enum):

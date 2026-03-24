@@ -16,9 +16,9 @@ Why this matters:
 """
 
 from typing import Any, Dict, List, Optional
-from agent_sdk.core.action import ActionSpec
-from agent_sdk.core.exceptions import ToolError
-from agent_sdk.tools.base import BaseTool, ToolExecutor
+from DART.core.action import ActionSpec
+from DART.core.exceptions import ToolError
+from DART.tools.base import BaseTool, ToolExecutor
 
 
 class ToolRegistry:

@@ -14,11 +14,11 @@ Fallback policies are important for:
 from typing import Any, Dict, List, Optional, Callable, TYPE_CHECKING
 from abc import ABC, abstractmethod
 
-from agent_sdk.core.action import Action, ActionSpec
-from agent_sdk.core.state import AgentState
+from DART.core.action import Action, ActionSpec
+from DART.core.state import AgentState
 
 if TYPE_CHECKING:
-    from agent_sdk.core.planner import PlanningResult
+    from DART.core.planner import PlanningResult
 
 
 class FallbackPolicy(ABC):
@@ -96,7 +96,7 @@ class StopOnFailureFallback(FallbackPolicy):
         error_message: str
     ) -> Optional["PlanningResult"]:
         """Stop execution on planning failure."""
-        from agent_sdk.core.planner import PlanningResult
+        from DART.core.planner import PlanningResult
         
         return PlanningResult(
             action=None,
@@ -113,7 +113,7 @@ class StopOnFailureFallback(FallbackPolicy):
         error_message: str
     ) -> Optional["PlanningResult"]:
         """Stop execution on invalid transition."""
-        from agent_sdk.core.planner import PlanningResult
+        from DART.core.planner import PlanningResult
         
         return PlanningResult(
             action=None,
@@ -151,7 +151,7 @@ class DefaultActionFallback(FallbackPolicy):
         error_message: str
     ) -> Optional["PlanningResult"]:
         """Execute default action on planning failure."""
-        from agent_sdk.core.planner import PlanningResult
+        from DART.core.planner import PlanningResult
         
         return PlanningResult(
             action=self.default_action,
@@ -172,7 +172,7 @@ class DefaultActionFallback(FallbackPolicy):
         error_message: str
     ) -> Optional["PlanningResult"]:
         """Execute default action on invalid transition."""
-        from agent_sdk.core.planner import PlanningResult
+        from DART.core.planner import PlanningResult
         
         return PlanningResult(
             action=self.default_action,
@@ -231,7 +231,7 @@ class RetryWithBackoffFallback(FallbackPolicy):
         error_message: str
     ) -> Optional["PlanningResult"]:
         """Retry planning with backoff."""
-        from agent_sdk.core.planner import PlanningResult
+        from DART.core.planner import PlanningResult
         
         key = self._get_retry_key(current_state, "planning")
         retry_count = self._retry_counts.get(key, 0)

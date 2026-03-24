@@ -23,19 +23,19 @@ import pickle
 from copy import deepcopy
 import logging
 
-from agent_sdk.runtime.agent import Agent
-from agent_sdk.core.memory import Memory
-from agent_sdk.core.action import ExecutionStatus
-from agent_sdk.core.driving_context_guard import DrivingContextGuard, TriggerPriority
-from agent_sdk.core.handoff import (
+from DART.runtime.agent import Agent
+from DART.core.memory import Memory
+from DART.core.action import ExecutionStatus
+from DART.core.driving_context_guard import DrivingContextGuard, TriggerPriority
+from DART.core.handoff import (
     HandoffCoordinator,
     HandoffResult,
     IntentRegistry
 )
-from agent_sdk.core.router_agent import RouterAgent
-from agent_sdk.core.trace_context import get_trace_manager, trace_span
+from DART.core.router_agent import RouterAgent
+from DART.core.trace_context import get_trace_manager, trace_span
 
-logger = logging.getLogger("agent_sdk.orchestrator")
+logger = logging.getLogger("DART.orchestrator")
 
 
 class AgentMessage:

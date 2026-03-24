@@ -126,7 +126,7 @@ class CancellationToken:
             >>> token.throw_if_cancelled()  # Raises CancelledError
             Traceback (most recent call last):
             ...
-            agent_sdk.core.cancellation.CancelledError: Operation was cancelled
+            DART.core.cancellation.CancelledError: Operation was cancelled
         """
         if self.is_cancelled:
             raise CancelledError("Operation was cancelled")

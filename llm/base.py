@@ -19,15 +19,14 @@ from typing import Any, Dict, List, Optional, Union, TYPE_CHECKING
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
 
-from agent_sdk.core.action import Action, ActionSpec
-from agent_sdk.core.state import AgentState
-from agent_sdk.core.planner import PlanningError
+from DART.core.action import Action, ActionSpec
+from DART.core.planner import PlanningError
 
 
 if TYPE_CHECKING:
-    from agent_sdk.core.planner import PlanningResult
+    from DART.core.planner import PlanningResult
 
-logger = logging.getLogger("agent_sdk.llm")
+logger = logging.getLogger("DART.llm")
 
 
 @dataclass
@@ -142,7 +141,7 @@ class LLMResponse:
         Returns:
             PlanningResult converted from LLM response
         """
-        from agent_sdk.core.planner import PlanningResult
+        from DART.core.planner import PlanningResult
         
         # Get action spec if action name provided
         action = None
@@ -409,7 +408,7 @@ class MockLLM(BaseLLM):
         Returns:
             PlanningResult from predefined responses or a default result
         """
-        from agent_sdk.core.planner import PlanningResult
+        from DART.core.planner import PlanningResult
         
         current_state = context.get("current_state", "")
         

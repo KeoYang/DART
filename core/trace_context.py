@@ -18,7 +18,7 @@ from dataclasses import dataclass, field
 
 import logging
 
-logger = logging.getLogger("agent_sdk.trace")
+logger = logging.getLogger("DART.trace")
 
 
 @dataclass

@@ -22,7 +22,7 @@ from dataclasses import dataclass
 
 from .metrics import MetricsRegistry
 
-logger = logging.getLogger("agent_sdk.resource_manager")
+logger = logging.getLogger("DART.resource_manager")
 
 
 @dataclass

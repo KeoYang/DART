@@ -13,9 +13,9 @@ Core Features:
 - Execution context and history tracking
 
 Example Usage:
-    from agent_sdk import Agent, AgentState, ToolRegistry
-    from agent_sdk.llm import BaseLLM
-    from agent_sdk.core import TransitionGuard
+    from DART import Agent, AgentState, ToolRegistry
+    from DART.llm import BaseLLM
+    from DART.core import TransitionGuard
     
     # Define states
     IDLE = AgentState("IDLE")
@@ -38,7 +38,7 @@ __version__ = "1.0.0"
 __author__ = "Agent SDK Team"
 
 # Core components
-from agent_sdk.core import (
+from DART.core import (
     AgentState,
     StateContext,
     Action,
@@ -62,7 +62,7 @@ from agent_sdk.core import (
 )
 
 # Runtime
-from agent_sdk.runtime import (
+from DART.runtime import (
     Agent,
     RunContext,
     ExecutionStep,
@@ -70,10 +70,10 @@ from agent_sdk.runtime import (
 )
 
 # LLM
-from agent_sdk.llm import BaseLLM
+from DART.llm import BaseLLM
 
 # Tools
-from agent_sdk.tools import (
+from DART.tools import (
     BaseTool,
     ToolConfig,
     SimpleTool,
@@ -81,7 +81,7 @@ from agent_sdk.tools import (
 )
 
 # Utilities
-from agent_sdk.utils import (
+from DART.utils import (
     AgentSDKLogger,
     get_logger,
     setup_logger,

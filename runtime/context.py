@@ -18,9 +18,9 @@ from typing import Any, Dict, List, Optional
 from datetime import datetime
 from dataclasses import dataclass, field
 
-from agent_sdk.core.state import AgentState, StateContext
-from agent_sdk.core.memory import Memory
-from agent_sdk.core.action import Action
+from DART.core.state import AgentState, StateContext
+from DART.core.memory import Memory
+from DART.core.action import Action
 
 
 @dataclass

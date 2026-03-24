@@ -23,7 +23,7 @@ import json
 from .storage.base_sqlite_store import BaseAsyncSQLiteStore
 
 
-logger = logging.getLogger("agent_sdk.user_preference")
+logger = logging.getLogger("DART.user_preference")
 
 
 @dataclass

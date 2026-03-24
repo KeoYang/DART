@@ -2,11 +2,11 @@
 """
 超级导航智能体（navigate_agent.py）
 
-基于 agent_sdk 构建，支持以下导航场景：
+基于 DART 构建，支持以下导航场景：
   场景一：直接目的地导航（导航去成都体育馆）
   场景二：模糊地名解析导航（导航去成都最直的地方）
   场景三：活动场景导航（带小孩去徒步你准备下）
-  场景四：多目的地导航（我先去附近吃个饭再去成都图书馆最后回一品CG小区）
+  场景四：多目的地导航（我先去附近吃个饭再去成都图书馆最后回天府广场）
 
 核心设计：
   - 每步由规划器基于当前状态 + 内存，从合法的候选动作里动态选择
@@ -20,7 +20,7 @@
       --llm-api-key YOUR_LLM_KEY \\
       --llm-base-url https://api.openai.com/v1 \\
       --llm-model-name gpt-4o \\
-      --query "我先去附近吃个饭再去成都图书馆最后回一品CG小区"
+      --query "我先去附近吃个饭再去成都图书馆最后回天府广场"
 """
 
 from __future__ import annotations
@@ -34,29 +34,29 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Set
 
-from agent_sdk.core.action import Action, ActionExecutionResult, InteractionFallback
-from agent_sdk.core.completeness import (
+from DART.core.action import Action, ActionExecutionResult, InteractionFallback
+from DART.core.completeness import (
     CompletenessLevel,
     CompletenessReport,
     StateBasedCompletenessEvaluator,
 )
-from agent_sdk.core.decision_contract import PlannerDecisionContract
-from agent_sdk.core.memory import Memory
-from agent_sdk.core.planner import DeterministicRouter, DeterministicRule, PlannerEngine, PlanningResult
-from agent_sdk.core.state import AgentState
-from agent_sdk.core.transition import TransitionGuard
-from agent_sdk.llm.base import BaseLLM, LLMConfig, LLMResponse
-from agent_sdk.policy.fallback import RetryWithBackoffFallback
-from agent_sdk.policy.stop_condition import (
+from DART.core.decision_contract import PlannerDecisionContract
+from DART.core.memory import Memory
+from DART.core.planner import DeterministicRouter, DeterministicRule, PlannerEngine, PlanningResult
+from DART.core.state import AgentState
+from DART.core.transition import TransitionGuard
+from DART.llm.base import BaseLLM, LLMConfig, LLMResponse
+from DART.policy.fallback import RetryWithBackoffFallback
+from DART.policy.stop_condition import (
     CompositeStopCondition,
     MaxStepsStopCondition,
     StateBasedStopCondition,
 )
-from agent_sdk.runtime.agent import Agent
-from agent_sdk.runtime.context import RunContext
-from agent_sdk.runtime.recovery import CompositeRecovery, RecoveryStrategy, RetryRecovery
-from agent_sdk.tools.base import SimpleTool, ToolConfig
-from agent_sdk.tools.builtin.gaode_api import (
+from DART.runtime.agent import Agent
+from DART.runtime.context import RunContext
+from DART.runtime.recovery import CompositeRecovery, RecoveryStrategy, RetryRecovery
+from DART.tools.base import SimpleTool, ToolConfig
+from DART.tools.builtin.gaode_api import (
     AliasConfirmTool,
     GaodeGeocodeTool,
     GaodePOISearchTool,
@@ -65,8 +65,8 @@ from agent_sdk.tools.builtin.gaode_api import (
     GetCityCodeTool,
     GetWeatherTool,
 )
-from agent_sdk.tools.registry import ToolRegistry
-from agent_sdk.utils.logger import get_logger, setup_logger
+from DART.tools.registry import ToolRegistry
+from DART.utils.logger import get_logger, setup_logger
 
 # ---------------------------------------------------------------------------
 # 常量与默认值
@@ -2410,7 +2410,7 @@ def run_navigation_session(
 
 def _parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="超级导航智能体 —— 基于 agent_sdk + 高德地图 API + LLM",
+        description="超级导航智能体 —— 基于 DART + 高德地图 API + LLM",
         formatter_class=argparse.RawTextHelpFormatter,
         epilog="""
 示例：
@@ -2426,7 +2426,7 @@ def _parse_args() -> argparse.Namespace:
 
   # 场景四：多目的地
   python navigate_agent.py \\
-      --query "我先去附近吃个饭再去成都图书馆最后回一品CG小区" \\
+      --query "我先去附近吃个饭再去成都图书馆最后回天府广场" \\
       --auto-select ...
         """,
     )

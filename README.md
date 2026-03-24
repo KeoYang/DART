@@ -4,10 +4,10 @@
 ![Architecture](https://img.shields.io/badge/Architecture-FSM%20%2B%20LLM-2D6A4F)
 ![Runtime](https://img.shields.io/badge/Runtime-Deterministic--First-0A7EA4)
 ![Scenario](https://img.shields.io/badge/Focus-Cloud%20%2B%20Edge-6C757D)
+---
 ![](pictures/archtecture.jpg)
 
-`DART` 是Python实现。  
-它面向云-边协同与车载等实时场景，核心目标是把“能跑”提升为“可控、可审计、可治理、可工业落地”。
+`DART`基于Python实现。它面向云-边协同，比如：车载，等场景，核心目标是把“能跑”提升为“可控、可审计、可治理、可工业落地”。
 
 ---
 
@@ -23,7 +23,7 @@
 - [模块地图](#模块地图)
 - [生产落地建议](#生产落地建议)
 - [已知边界](#已知边界)
-- [License](#license)
+- [License](./LICENSE)
 
 ---
 
@@ -139,9 +139,9 @@ flowchart LR
 ### 2) 源码方式使用
 
 ```bash
-# 假设当前目录是 agent_sdk 的父目录（该目录下包含 agent_sdk/）
+# 假设当前目录是 DART 的父目录（该目录下包含 DART/）
 export PYTHONPATH=$(pwd)
-python -c "import agent_sdk; print(agent_sdk.__version__)"
+python -c "import DART; print(DART.__version__)"
 ```
 
 ### 3) 可选依赖
@@ -160,8 +160,8 @@ python -c "import agent_sdk; print(agent_sdk.__version__)"
 下面是一个最小同步示例（包含：状态机、工具、Mock LLM、执行闭环）。
 
 ```python
-from agent_sdk import Agent, AgentState, TransitionGuard, ToolRegistry, SimpleTool, ToolConfig
-from agent_sdk.llm import MockLLM, LLMConfig
+from DART import Agent, AgentState, TransitionGuard, ToolRegistry, SimpleTool, ToolConfig
+from DART.llm import MockLLM, LLMConfig
 
 
 class DemoState(AgentState):
@@ -228,8 +228,8 @@ agent.shutdown()
 
 ```python
 import asyncio
-from agent_sdk import Agent, AgentState, TransitionGuard, ToolRegistry, SimpleTool, ToolConfig
-from agent_sdk.llm import MockLLM, LLMConfig
+from DART import Agent, AgentState, TransitionGuard, ToolRegistry, SimpleTool, ToolConfig
+from DART.llm import MockLLM, LLMConfig
 
 
 class DemoState(AgentState):

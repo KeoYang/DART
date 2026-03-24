@@ -23,7 +23,6 @@ from typing import Any, Dict, List, Optional
 from concurrent.futures import ThreadPoolExecutor, TimeoutError as FuturesTimeoutError
 import logging
 import threading
-import time
 
 from .action import Action, ActionSpec, BaseActionExecutor, ActionExecutionResult
 from .exceptions import ExecutionError
@@ -33,7 +32,7 @@ from .governance import (
     NullResourceGovernor,
 )
 
-logger = logging.getLogger("agent_sdk.executor")
+logger = logging.getLogger("DART.executor")
 
 
 class Executor:

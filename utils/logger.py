@@ -15,7 +15,7 @@ import sys
 import os
 from typing import Optional, Dict, Any, Set
 from pathlib import Path
-from datetime import datetime
+
 from logging.handlers import RotatingFileHandler
 
 
@@ -52,7 +52,7 @@ class AgentSDKLogger:
     
     def __init__(
         self,
-        name: str = "agent_sdk",
+        name: str = "DART",
         level: Optional[int] = None,
         log_file: Optional[str] = None,
         console_output: bool = True,
@@ -123,7 +123,7 @@ class AgentSDKLogger:
         self._logger.propagate = False
     
     @classmethod
-    def get_logger(cls, name: str = "agent_sdk") -> logging.Logger:
+    def get_logger(cls, name: str = "DART") -> logging.Logger:
         """
         Get or create logger instance.
         
@@ -219,7 +219,7 @@ class AgentSDKLogger:
 
 
 # Convenience functions
-def get_logger(name: str = "agent_sdk") -> logging.Logger:
+def get_logger(name: str = "DART") -> logging.Logger:
     """
     Get logger instance.
     
@@ -233,7 +233,7 @@ def get_logger(name: str = "agent_sdk") -> logging.Logger:
 
 
 def setup_logger(
-    name: str = "agent_sdk",
+    name: str = "DART",
     level: Optional[int] = None,
     log_file: Optional[str] = None,
     console_output: bool = True,

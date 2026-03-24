@@ -31,20 +31,20 @@ import urllib.request
 from typing import Dict, Any, Optional, List, TYPE_CHECKING
 from dataclasses import dataclass, field
 
-from agent_sdk.llm.async_base import NativeAsyncLLM
-from agent_sdk.llm.base import LLMResponse, LLMResourceBudget
+from DART.llm.async_base import NativeAsyncLLM
+from DART.llm.base import LLMResponse, LLMResourceBudget
 
 if TYPE_CHECKING:
-    from agent_sdk.core.planner import PlanningResult, PlanningError
+    from DART.core.planner import PlanningResult, PlanningError
 
-logger = logging.getLogger("agent_sdk.llm.local")
+logger = logging.getLogger("DART.llm.local")
 
 _OPENAI_COMPAT_BACKENDS = {"openai_compatible", "llama_cpp", "vllm"}
 
 
 def _import_planning_types():
     """Lazy import to avoid circular dependency"""
-    from agent_sdk.core.planner import PlanningResult, PlanningError
+    from DART.core.planner import PlanningResult, PlanningError
     return PlanningResult, PlanningError
 
 

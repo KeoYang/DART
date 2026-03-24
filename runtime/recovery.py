@@ -14,11 +14,11 @@ Recovery strategies include:
 from typing import Any, Dict, List, Optional, Callable
 from abc import ABC, abstractmethod
 
-from agent_sdk.core.state import AgentState
-from agent_sdk.core.memory import Memory
-from agent_sdk.core.action import Action
-from agent_sdk.core.exceptions import ExecutionError, PlanningError
-from agent_sdk.runtime.context import RunContext, ExecutionStep
+from DART.core.state import AgentState
+from DART.core.memory import Memory
+from DART.core.action import Action
+from DART.core.exceptions import ExecutionError, PlanningError
+from DART.runtime.context import RunContext, ExecutionStep
 
 
 class RecoveryStrategy(ABC):
@@ -177,7 +177,7 @@ class RollbackRecovery(RecoveryStrategy):
             # Fallback: if no snapshot, clear and only restore action_outputs
             # This is less ideal but maintains backward compatibility
             import logging
-            logger = logging.getLogger("agent_sdk.recovery")
+            logger = logging.getLogger("DART.recovery")
             logger.warning(
                 f"No memory snapshot available for step {target_step.step_number}. "
                 f"Falling back to partial restore (action_outputs only). "

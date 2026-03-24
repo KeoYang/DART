@@ -30,7 +30,7 @@ from abc import ABC, abstractmethod
 from .lru_cache import LRUCache
 from .debounced_writer import DebouncedWriter, BatchWriter
 
-logger = logging.getLogger("agent_sdk.storage.base_store")
+logger = logging.getLogger("DART.storage.base_store")
 
 T = TypeVar('T')
 

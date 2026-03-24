@@ -21,7 +21,7 @@ import logging
 import threading
 import time
 
-logger = logging.getLogger("agent_sdk.handoff")
+logger = logging.getLogger("DART.handoff")
 
 
 class HandoffReason(Enum):

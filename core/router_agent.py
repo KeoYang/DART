@@ -18,17 +18,17 @@ from typing import Dict, Any, Optional, List
 import logging
 import re
 
-from agent_sdk.runtime.agent import Agent
-from agent_sdk.core.memory import Memory
-from agent_sdk.runtime.context import RunContext
-from agent_sdk.core.handoff import (
+from DART.runtime.agent import Agent
+from DART.core.memory import Memory
+from DART.runtime.context import RunContext
+from DART.core.handoff import (
     IntentRegistry,
     HandoffResult,
     HandoffReason,
     HandoffCoordinator
 )
 
-logger = logging.getLogger("agent_sdk.router")
+logger = logging.getLogger("DART.router")
 
 
 class RouterAgent(Agent):

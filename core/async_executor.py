@@ -27,7 +27,7 @@ from .governance import (
     ResourceManagerGovernor,
 )
 
-logger = logging.getLogger("agent_sdk.executor.async_base")
+logger = logging.getLogger("DART.executor.async_base")
 
 
 class BaseAsyncActionExecutor(BaseActionExecutor, ABC):

@@ -13,7 +13,7 @@ Action filters are used to:
 from typing import Any, Dict, List, Callable, Optional
 from abc import ABC, abstractmethod
 
-from agent_sdk.core.action import ActionSpec
+from DART.core.action import ActionSpec
 
 
 class ActionFilter(ABC):

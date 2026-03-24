@@ -6,8 +6,8 @@ controlling agent behavior including action filtering,
 stop conditions, and fallback strategies.
 """
 
-from agent_sdk.policy.action_filter import ActionFilter
-from agent_sdk.policy.stop_condition import (
+from DART.policy.action_filter import ActionFilter
+from DART.policy.stop_condition import (
     StopCondition,
     StateBasedStopCondition,
     MemoryBasedStopCondition,
@@ -16,7 +16,7 @@ from agent_sdk.policy.stop_condition import (
     CustomStopCondition,
     NeverStopCondition
 )
-from agent_sdk.policy.fallback import (
+from DART.policy.fallback import (
     FallbackPolicy,
     StopOnFailureFallback,
     DefaultActionFallback,

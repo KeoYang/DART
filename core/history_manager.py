@@ -21,7 +21,7 @@ from typing import Any, Dict, List, Optional
 
 from .event_bus import BaseEvent, EventBus, EventType
 
-logger = logging.getLogger("agent_sdk.history_manager")
+logger = logging.getLogger("DART.history_manager")
 
 
 class HistoryQueueOverflowPolicy(str, Enum):

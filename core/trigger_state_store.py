@@ -37,7 +37,7 @@ import logging
 
 from .storage.base_sqlite_store import BaseAsyncSQLiteStore
 
-logger = logging.getLogger("agent_sdk.trigger_state_store")
+logger = logging.getLogger("DART.trigger_state_store")
 
 
 @dataclass

@@ -19,7 +19,7 @@ from dataclasses import dataclass, field
 from enum import Enum
 from typing import Any, Callable, Deque, Dict, List, Optional
 
-logger = logging.getLogger("agent_sdk.event_bus")
+logger = logging.getLogger("DART.event_bus")
 
 
 class EventType(Enum):

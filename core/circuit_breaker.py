@@ -18,7 +18,7 @@ from typing import Optional, Dict, Any
 import logging
 import threading
 
-logger = logging.getLogger("agent_sdk.circuit_breaker")
+logger = logging.getLogger("DART.circuit_breaker")
 
 
 class CircuitState(Enum):

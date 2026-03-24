@@ -15,11 +15,11 @@ from __future__ import annotations
 from typing import Any, Dict, List, Optional, Callable, TYPE_CHECKING
 from abc import ABC, abstractmethod
 
-from agent_sdk.core.state import AgentState
-from agent_sdk.core.memory import Memory
+from DART.core.state import AgentState
+from DART.core.memory import Memory
 
 if TYPE_CHECKING:
-    from agent_sdk.runtime.context import ExecutionStep
+    from DART.runtime.context import ExecutionStep
 
 
 class StopCondition(ABC):

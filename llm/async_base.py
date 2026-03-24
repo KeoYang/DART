@@ -24,7 +24,7 @@ from dataclasses import dataclass
 
 from .base import BaseLLM, LLMConfig, LLMResponse
 
-logger = logging.getLogger("agent_sdk.llm.async_base")
+logger = logging.getLogger("DART.llm.async_base")
 
 
 @dataclass

@@ -18,36 +18,36 @@ import logging
 import threading
 from collections import deque
 
-logger = logging.getLogger("agent_sdk.agent")
+logger = logging.getLogger("DART.agent")
 
-from agent_sdk.core.state import AgentState
-from agent_sdk.core.memory import Memory
-from agent_sdk.core.action import ActionExecutionResult, ExecutionStatus
-from agent_sdk.core.planner import PlannerEngine, PlanningResult
-from agent_sdk.core.executor import Executor
-from agent_sdk.core.async_executor import AsyncExecutor
-from agent_sdk.core.governance import (
+from DART.core.state import AgentState
+from DART.core.memory import Memory
+from DART.core.action import ActionExecutionResult, ExecutionStatus
+from DART.core.planner import PlannerEngine, PlanningResult
+from DART.core.executor import Executor
+from DART.core.async_executor import AsyncExecutor
+from DART.core.governance import (
     ResourceGovernor,
     ResourceManagerGovernor,
 )
-from agent_sdk.core.decision_contract import (
+from DART.core.decision_contract import (
     DecisionContract,
     PlannerDecisionContract,
 )
-from agent_sdk.core.transition import TransitionGuard
-from agent_sdk.core.exceptions import ExecutionError
-from agent_sdk.llm.base import BaseLLM
-from agent_sdk.tools.registry import ToolRegistry
-from agent_sdk.policy.stop_condition import StopCondition
-from agent_sdk.runtime.context import RunContext
-from agent_sdk.runtime.recovery import RecoveryStrategy
-from agent_sdk.core.metrics import MetricsRegistry  # 轻量化指标
-from agent_sdk.runtime.resource_manager import ResourceManager, ResourceConfig, AgentQuota
+from DART.core.transition import TransitionGuard
+from DART.core.exceptions import ExecutionError
+from DART.llm.base import BaseLLM
+from DART.tools.registry import ToolRegistry
+from DART.policy.stop_condition import StopCondition
+from DART.runtime.context import RunContext
+from DART.runtime.recovery import RecoveryStrategy
+from DART.core.metrics import MetricsRegistry
+from DART.runtime.resource_manager import ResourceManager, ResourceConfig, AgentQuota
 
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from agent_sdk.core.planner import DeterministicRouter
+    from DART.core.planner import DeterministicRouter
 
 
 class Agent:

@@ -22,7 +22,7 @@ from collections import OrderedDict
 from .trigger_state_store import TriggerState, get_global_store
 from .user_preference_store import get_global_store as get_pref_store
 
-logger = logging.getLogger("agent_sdk.trigger")
+logger = logging.getLogger("DART.trigger")
 
 
 class TriggerPolicy(Enum):

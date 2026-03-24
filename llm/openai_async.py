@@ -5,8 +5,8 @@ This module provides a true async implementation of OpenAI's LLM API,
 avoiding run_in_executor overhead.
 
 Example:
-    >>> from agent_sdk.llm.async_base import AsyncLLMFactory, LLMConfig
-    >>> from agent_sdk.llm.openai_async import OpenAIAsyncLLM
+    >>> from DART.llm.async_base import AsyncLLMFactory, LLMConfig
+    >>> from DART.llm.openai_async import OpenAIAsyncLLM
     >>> 
     >>> # Register the async LLM
     >>> AsyncLLMFactory.register_llm("openai", OpenAIAsyncLLM)
@@ -25,7 +25,7 @@ from typing import Any, Dict, List
 from .async_base import NativeAsyncLLM, LLMConfig, LLMResponse
 
 
-logger = logging.getLogger("agent_sdk.llm.openai_async")
+logger = logging.getLogger("DART.llm.openai_async")
 
 
 class OpenAIAsyncLLM(NativeAsyncLLM):
@@ -45,7 +45,7 @@ class OpenAIAsyncLLM(NativeAsyncLLM):
         pip install openai>=1.0.0
     
     Example:
-        >>> from agent_sdk.llm.openai_async import OpenAIAsyncLLM
+        >>> from DART.llm.openai_async import OpenAIAsyncLLM
         >>> config = LLMConfig(
         ...     model="gpt-4",
         ...     api_key="sk-...",

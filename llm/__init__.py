@@ -5,7 +5,7 @@ This package provides interfaces for integrating
 with Large Language Models for planning and decision-making.
 """
 
-from agent_sdk.llm.base import (
+from DART.llm.base import (
     BaseLLM,
     LLMConfig,
     LLMResourceBudget,
@@ -13,12 +13,12 @@ from agent_sdk.llm.base import (
     MockLLM,
 )
 
-from agent_sdk.llm.async_base import (
+from DART.llm.async_base import (
     NativeAsyncLLM,
     AsyncLLMConfig,
 )
 
-from agent_sdk.llm.local_prioritized import (
+from DART.llm.local_prioritized import (
     LocalPrioritizedAsyncLLM,
     PrioritizedLLMRequest,
 )

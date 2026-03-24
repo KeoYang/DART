@@ -8,7 +8,7 @@ builtin tools included with Agent SDK.
 from typing import Any, Dict, Optional
 from abc import ABC, abstractmethod
 
-from agent_sdk.tools.base import BaseTool, ToolConfig
+from DART.tools.base import BaseTool, ToolConfig
 
 
 class BuiltinTool(BaseTool, ABC):

@@ -29,7 +29,7 @@ from dataclasses import dataclass, field
 from collections import defaultdict
 import logging
 
-logger = logging.getLogger("agent_sdk.metrics")
+logger = logging.getLogger("DART.metrics")
 
 
 class MetricType:
